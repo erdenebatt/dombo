@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-clown-fb-growth — Comedy Content Generator for 2 Facebook Pages
+dombo-fb-growth — Comedy Content Generator for 2 Facebook Pages
 ===============================================================
 Generates hilarious content and posts to both pages with images.
 
@@ -23,7 +23,7 @@ from pathlib import Path
 SCRIPT_DIR = Path(__file__).resolve().parent
 FB_POST_TOOL = SCRIPT_DIR / 'fb-post'
 IMG_GEN_TOOL = SCRIPT_DIR / 'img-gen'
-STATE_FILE = Path('/shared_brain/.clown-fb-state.json')
+STATE_FILE = Path('/shared_brain/.dombo-fb-state.json')
 
 ANTHROPIC_MODEL = 'claude-sonnet-4-6'
 
@@ -319,7 +319,7 @@ def post_to_page(page_key, content, image_url):
 
 def show_status(state):
     print('=' * 55)
-    print('  CLOWN FB-GROWTH Stats')
+    print('  DOMBO FB-GROWTH Stats')
     print('=' * 55)
     print(f'  Total: {state["total_posts"]}')
     print(f'  Main page: {state["posts_by_page"].get("main", 0)}')
@@ -383,7 +383,7 @@ def run_pipeline(dry_run, state):
     return posted
 
 def main():
-    parser = argparse.ArgumentParser(description='Clown Comedy FB Growth')
+    parser = argparse.ArgumentParser(description='Dombo Comedy FB Growth')
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--batch', type=int, default=1)
     parser.add_argument('--status', action='store_true')
